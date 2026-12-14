@@ -1,0 +1,12 @@
+what = "Load approved native artifacts through the tested Discourse target writer"
+why = "IntermediateDB conversion needs explicit account, audience, media and approval enforcement before it is useful on a target."
+how = "Regenerate and semantically compare a native artifact against its approved source bundle, prepare immutable hashed inputs, and load native bodies and BLOBs using the existing staged writer plus the pinned upstream placeholder resolver."
+backup = "Keep source inputs immutable, refuse changed files or another target, stage privately and preserve transaction/checkpoint recovery."
+
+[context]
+id = "014"
+status = "implemented"
+depends_on = ["008", "012"]
+deliverables = ["Semantic native artifact validation against approved bundle", "Prepared input receipt and pinned upstream reader/resolver runtime", "Native body and BLOB loader with staged target writes", "Rails/private-storage integration and negative/recovery tests"]
+acceptance = ["Modified SQL rows or BLOBs cannot be reapproved by recomputing artifact checksums", "Wrong-target approval, missing existing users and enabled notifications fail before writes", "Placeholder accounts remain inactive, staged and suspended and categories start staff-only", "Native links, mentions, uploads and reviewed chunks reconcile against actual target rows", "Embedded files are private before exposure and retain verified binary hashes", "Interrupted posts roll back and retry without duplicate records", "Source artifacts remain immutable and prepared file corruption is rejected"]
+limits = "Requires the original approved bundle for authority and the documented pinned native runtime and target revision. Qualifies the controlled artifact loader, not stock disco import. Metadata still materializes in memory; live-source and provider-specific rehearsal remain open."

@@ -1,0 +1,36 @@
+{
+  "measurements": [
+    {
+      "phase": "export",
+      "elapsed_seconds": 24.723,
+      "peak_rss_kib": 14140,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "phase": "plan",
+      "elapsed_seconds": 1.168,
+      "peak_rss_kib": 143836,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "phase": "review",
+      "elapsed_seconds": 35.055,
+      "peak_rss_kib": 312684,
+      "revisions": 32
+    },
+    {
+      "phase": "bundle",
+      "elapsed_seconds": 2.052,
+      "peak_rss_kib": 137468,
+      "exit_code": 0,
+      "timed_out": false
+    }
+  ],
+  "synthetic": true,
+  "source_messages": 100008,
+  "api_requests": 1022,
+  "model_calls": 0,
+  "bundle": "/home/ducks/discourse/discord-migration/artifacts/replay-memory-100000-v2/bundle"
+}

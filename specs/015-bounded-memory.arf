@@ -1,0 +1,13 @@
+what = "Keep migration working memory bounded as source and target datasets grow"
+why = "Whole-archive maps, plan snapshots and target lookups make large migrations depend on dataset-sized RAM."
+how = "Use disk-backed records and indexed membership, stream artifact parsing and canonical hashing, paginate review reads, and process target records with fixed caches and batches."
+backup = "Keep portable inputs immutable, bind approvals to the same canonical data, transact edits and checkpoints, and retain deterministic compatibility and recovery tests throughout the migration."
+
+[context]
+id = "015"
+status = "implemented"
+depends_on = ["011", "014"]
+deliverables = ["Bounded archive parsing, access, validation and serialization", "SQLite planning, review revisions and paginated APIs", "Streaming approved bundles and native conversion", "Bounded target lookup, reconciliation and reporting", "Scale and interruption regression suite"]
+acceptance = ["No production phase collects an entire guild or target dataset in memory", "SQLite caches, input records, batch sizes and review responses have explicit bounds", "Existing canonical hashes, approvals, mapping policy and loss accounting are preserved", "Duplicate records and corrupt or oversized inputs fail without publishing partial artifacts", "Review history and target retry survive interruption without lost edits or duplicate writes", "Separate-process RSS measurements across increasing messages, authors, channels, topics and target posts demonstrate a bounded working set", "Extracted-package topic, native and chat migration routes pass with the new storage path"]
+limits = "SQLite budgets are configurable and do not cap whole-process RSS. Disk and runtime grow with dataset size; review revisions remain full streamed snapshots. Representative live-guild and provider restore qualification remain release gates under 011."
+implementation = "All production paths use bounded records and disk indexes. Separate-process scale measurements, extracted-package topic/native/chat routes, interruption retry and PostgreSQL restoration passed. See docs/bounded-memory.md and docs/measurements/20261108-bounded-package.json."

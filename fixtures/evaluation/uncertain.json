@@ -1,0 +1,132 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "archive_id": "uncertain",
+    "guild_id": "999999999999999999",
+    "exporter_version": "20261105.0.0",
+    "started_at": "2026-11-05T10:00:00Z",
+    "completed_at": "2026-11-05T10:00:00Z",
+    "cutoff": "2026-11-05T10:00:00Z",
+    "scope": {
+      "10": {
+        "state": "complete",
+        "reason": null
+      }
+    },
+    "access_observations": [
+      "synthetic authorized fixture"
+    ]
+  },
+  "channels": {
+    "10": {
+      "id": "10",
+      "name": "fixture-10",
+      "kind": "text",
+      "parent_id": null,
+      "archived": false,
+      "locked": false,
+      "tags": [],
+      "audience": "restricted-fixture",
+      "permission_evidence": {
+        "fixture": true
+      }
+    }
+  },
+  "authors": {
+    "20": {
+      "id": "20",
+      "name": "reader-20",
+      "kind": "user",
+      "avatar": null
+    },
+    "21": {
+      "id": "21",
+      "name": "reader-21",
+      "kind": "unknown",
+      "avatar": null
+    }
+  },
+  "messages": {
+    "100": {
+      "id": "100",
+      "channel_id": "10",
+      "author_id": "20",
+      "source_type": 0,
+      "content": {
+        "state": "available",
+        "value": "Backup failed again"
+      },
+      "created_at": "2026-11-05T10:00:00Z",
+      "edited_at": null,
+      "reply_to": null,
+      "flags": 0,
+      "attachment_ids": [],
+      "embeds": [],
+      "observed_at": "2026-11-05T10:00:00Z",
+      "raw_page": "ca9a256d403686ac01f32d91ea948118f7b6478420e9223f80d2f193ff7c6afa"
+    },
+    "101": {
+      "id": "101",
+      "channel_id": "10",
+      "author_id": "21",
+      "source_type": 0,
+      "content": {
+        "state": "available",
+        "value": "Release failed too"
+      },
+      "created_at": "2026-11-05T10:00:00Z",
+      "edited_at": null,
+      "reply_to": null,
+      "flags": 0,
+      "attachment_ids": [],
+      "embeds": [],
+      "observed_at": "2026-11-05T10:00:00Z",
+      "raw_page": "ca9a256d403686ac01f32d91ea948118f7b6478420e9223f80d2f193ff7c6afa"
+    },
+    "102": {
+      "id": "102",
+      "channel_id": "10",
+      "author_id": "20",
+      "source_type": 0,
+      "content": {
+        "state": "available",
+        "value": "same here"
+      },
+      "created_at": "2026-11-05T10:00:00Z",
+      "edited_at": null,
+      "reply_to": null,
+      "flags": 0,
+      "attachment_ids": [],
+      "embeds": [],
+      "observed_at": "2026-11-05T10:00:00Z",
+      "raw_page": "ca9a256d403686ac01f32d91ea948118f7b6478420e9223f80d2f193ff7c6afa"
+    },
+    "103": {
+      "id": "103",
+      "channel_id": "10",
+      "author_id": "21",
+      "source_type": 0,
+      "content": {
+        "state": "available",
+        "value": "Backup fixed after extending timeout"
+      },
+      "created_at": "2026-11-05T10:00:00Z",
+      "edited_at": null,
+      "reply_to": null,
+      "flags": 0,
+      "attachment_ids": [],
+      "embeds": [],
+      "observed_at": "2026-11-05T10:00:00Z",
+      "raw_page": "ca9a256d403686ac01f32d91ea948118f7b6478420e9223f80d2f193ff7c6afa"
+    }
+  },
+  "attachments": {},
+  "raw_pages": {
+    "ca9a256d403686ac01f32d91ea948118f7b6478420e9223f80d2f193ff7c6afa": {
+      "path": "uncertain-page.json",
+      "sha256": "ca9a256d403686ac01f32d91ea948118f7b6478420e9223f80d2f193ff7c6afa",
+      "bytes": 167
+    }
+  },
+  "checkpoints": {}
+}

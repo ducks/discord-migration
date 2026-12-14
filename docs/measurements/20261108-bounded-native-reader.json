@@ -1,0 +1,15 @@
+{
+  "native_reader": true,
+  "native_placeholders": true,
+  "rails_import": false,
+  "counts": {
+    "users": 2,
+    "categories": 1,
+    "topics": 2,
+    "posts": 5,
+    "upload_sources": 1,
+    "embed_links": 3,
+    "embed_mentions": 1,
+    "embed_uploads": 1
+  }
+}

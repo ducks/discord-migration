@@ -1,0 +1,165 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "archive_id": "fixture-001",
+    "guild_id": "999999999999999999",
+    "exporter_version": "20261105.0.0",
+    "started_at": "2026-11-05T10:00:00Z",
+    "completed_at": "2026-11-05T10:00:00Z",
+    "cutoff": "2026-11-05T10:00:00Z",
+    "scope": {
+      "10": {
+        "state": "complete",
+        "reason": null
+      },
+      "11": {
+        "state": "complete",
+        "reason": null
+      }
+    },
+    "access_observations": [
+      "synthetic authorized fixture"
+    ]
+  },
+  "channels": {
+    "10": {
+      "id": "10",
+      "name": "fixture-10",
+      "kind": "text",
+      "parent_id": null,
+      "archived": false,
+      "locked": false,
+      "tags": [],
+      "audience": "restricted-fixture",
+      "permission_evidence": {
+        "fixture": true
+      }
+    },
+    "11": {
+      "id": "11",
+      "name": "fixture-11",
+      "kind": "thread",
+      "parent_id": "10",
+      "archived": true,
+      "locked": false,
+      "tags": [],
+      "audience": "restricted-fixture",
+      "permission_evidence": {
+        "fixture": true
+      }
+    }
+  },
+  "authors": {
+    "20": {
+      "id": "20",
+      "name": "reader-20",
+      "kind": "user",
+      "avatar": null
+    },
+    "21": {
+      "id": "21",
+      "name": "reader-21",
+      "kind": "unknown",
+      "avatar": null
+    }
+  },
+  "messages": {
+    "18446744073709551612": {
+      "id": "18446744073709551612",
+      "channel_id": "10",
+      "author_id": "20",
+      "source_type": 0,
+      "content": {
+        "state": "available",
+        "value": "Backup failed 🚨\n```sh\nbackup --run\n```"
+      },
+      "created_at": "2026-11-05T10:00:00Z",
+      "edited_at": null,
+      "reply_to": null,
+      "flags": 0,
+      "attachment_ids": [],
+      "embeds": [],
+      "observed_at": "2026-11-05T10:00:00Z",
+      "raw_page": "0cb02017d34da3025b37415f4a06bcca505a0f9e294f2502d0448857160a961f"
+    },
+    "18446744073709551613": {
+      "id": "18446744073709551613",
+      "channel_id": "10",
+      "author_id": "21",
+      "source_type": 0,
+      "content": {
+        "state": "available",
+        "value": "When is the release?"
+      },
+      "created_at": "2026-11-05T10:00:00Z",
+      "edited_at": null,
+      "reply_to": null,
+      "flags": 0,
+      "attachment_ids": [],
+      "embeds": [],
+      "observed_at": "2026-11-05T10:00:00Z",
+      "raw_page": "0cb02017d34da3025b37415f4a06bcca505a0f9e294f2502d0448857160a961f"
+    },
+    "18446744073709551614": {
+      "id": "18446744073709551614",
+      "channel_id": "10",
+      "author_id": "20",
+      "source_type": 0,
+      "content": {
+        "state": "available",
+        "value": "Increasing the timeout fixed mine."
+      },
+      "created_at": "2026-11-05T10:00:00Z",
+      "edited_at": null,
+      "reply_to": "18446744073709551612",
+      "flags": 0,
+      "attachment_ids": [],
+      "embeds": [],
+      "observed_at": "2026-11-05T10:00:00Z",
+      "raw_page": "0cb02017d34da3025b37415f4a06bcca505a0f9e294f2502d0448857160a961f"
+    },
+    "18446744073709551615": {
+      "id": "18446744073709551615",
+      "channel_id": "11",
+      "author_id": "21",
+      "source_type": 0,
+      "content": {
+        "state": "available",
+        "value": ""
+      },
+      "created_at": "2026-11-05T10:00:00Z",
+      "edited_at": null,
+      "reply_to": null,
+      "flags": 0,
+      "attachment_ids": [
+        "30"
+      ],
+      "embeds": [],
+      "observed_at": "2026-11-05T10:00:00Z",
+      "raw_page": "0cb02017d34da3025b37415f4a06bcca505a0f9e294f2502d0448857160a961f"
+    }
+  },
+  "attachments": {
+    "30": {
+      "id": "30",
+      "filename": "../original-name.txt",
+      "mime_type": "text/plain",
+      "declared_bytes": 21,
+      "source_url": "https://cdn.discordapp.com/attachments/synthetic",
+      "status": {
+        "state": "downloaded",
+        "path": "attachment.txt",
+        "sha256": "7366ec9fe294278dc7b4f639bcffb855e74bd068dc383545f53c8da90e89ab45",
+        "bytes": 21
+      }
+    }
+  },
+  "raw_pages": {
+    "0cb02017d34da3025b37415f4a06bcca505a0f9e294f2502d0448857160a961f": {
+      "path": "page.json",
+      "sha256": "0cb02017d34da3025b37415f4a06bcca505a0f9e294f2502d0448857160a961f",
+      "bytes": 37
+    }
+  },
+  "checkpoints": {}
+}

@@ -1,0 +1,13 @@
+what = "Review topic boundaries and migration mappings before publishing"
+why = "Human corrections turn uncertain model decisions into a usable migration and create real evaluation evidence."
+how = "Serve a loopback-only local review interface over immutable archive/plan revisions with an append-only edit journal. Show conversation timeline, topic assignments, original messages and uncertainty together."
+backup = "Keep source archives immutable. Failed or incomplete stages remain explicit and resumable; never silently promote partial output or overwrite an approved plan."
+
+[context]
+id = "007"
+status = "implemented"
+depends_on = ["004", "006"]
+deliverables = ["Local review command with preview, merge/split/move and undo", "User/category/audience mapping and attachment-loss review", "Plan revision/hash approval and review export"]
+acceptance = ["Move nonadjacent messages between interleaved groups; split at selected messages and merge groups without changing original chronology", "Every edit preserves complete assignment accounting and attribution", "Reload/crash recovers edits; stale browser revisions cannot overwrite newer edits", "Changing mappings, memberships, exclusions or target invalidates prior approval", "Display missing content/media, unsupported features and restricted audiences before approval", "Render hostile markdown/HTML safely; require local session token and origin/CSRF checks for mutations", "Keyboard-accessible review supports long histories with pagination; screenshots cover empty, uncertain, interleaved and restricted examples"]
+approval = "Approval applies to the exact plan hash and target instance identifier. A changed archive requires an explicit rebase/diff and new approval; previous manual assignments remain pinned or flagged as conflicts."
+feedback = "Corrections are labeled examples tied to source and model versions; they are never silently moved into the existing held-out test set."

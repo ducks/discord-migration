@@ -1,0 +1,22 @@
+[package]
+name = "discord-migration"
+version = "20261105.0.0"
+edition = "2021"
+rust-version = "1.86"
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+rusqlite = { version = "0.32", features = ["bundled", "blob"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+tokio = { version = "1", features = ["rt-multi-thread", "net"] }
+toml = "0.8"
+
+[dev-dependencies]
+tempfile = "3"

@@ -1,0 +1,13 @@
+/target/
+/.direnv/
+/.arf/
+/tmp/
+/data/
+/archives/
+/artifacts/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+__pycache__/

@@ -1,0 +1,14 @@
+what = "Make final synchronization and failed-run recovery predictable"
+why = "Communities continue posting during a migration, and partial imports must not require guesswork or destructive cleanup."
+how = "Document initial export, source read-only cutover by the operator, final observation pass, plan delta review, backup and import. Scope v1 recovery around resumable runs and restoring a staging backup."
+backup = "Keep source archives immutable. Failed or incomplete stages remain explicit and resumable; never silently promote partial output or overwrite an approved plan."
+
+[context]
+id = "010"
+status = "implemented"
+depends_on = ["009"]
+deliverables = ["Delta manifest and plan-rebase conflicts", "Backup/restore and interrupted-import runbook", "Disk/request estimates, progress reporting and audit bundle"]
+acceptance = ["New messages and observed edits create a delta without silently changing approved grouping", "Source absence does not imply deletion; observed deletions require an explicit target disposition", "Manual edits to target posts are detected before a delta overwrites them", "Two importer processes cannot concurrently write the same migration namespace", "Restore/retry drills verify target state after interrupted category, upload and post stages", "No rollback command deletes shared or manually edited target objects; prefer restoring the recorded staging backup", "Final checklist reconciles source cutoff, permissions, counts, unresolved items and target audience before opening access"]
+limits = "No promise of continuously synchronized mirrors or atomic Discord snapshots. A cutover interval and final delta approval are required for a stable production migration."
+
+implementation = "Report-only source deltas preserve prior assignment evidence and never infer deletions. V1 replacement uses a restored pre-import staging baseline rather than in-place mutation. Real SIGKILL/pg_dump/pg_restore, cross-session locks and MinIO retry/restore drills are covered; provider-specific production restore and final representative-user access checks remain operational release gates."

@@ -1,0 +1,69 @@
+{
+  "scope": "Synthetic metadata validation and deterministic planning only; excludes HTTP export, review journals, media and target import. Linux GNU time peak RSS per CLI process; excludes fixture-generator memory. Not a whole-pipeline capacity claim.",
+  "memory_gate": "open: metadata is materialized in memory and grows with source volume",
+  "results": [
+    {
+      "messages": 1000,
+      "source_metadata_bytes": 682232,
+      "disk_bytes": 723137,
+      "media_bytes": 0,
+      "api_requests": 0,
+      "model_calls": 0,
+      "inference_cost_usd": 0,
+      "validate": {
+        "elapsed_seconds": 0.343,
+        "peak_rss_kib": 6296,
+        "exit_code": 0,
+        "timed_out": false
+      },
+      "plan": {
+        "elapsed_seconds": 0.362,
+        "peak_rss_kib": 7924,
+        "exit_code": 0,
+        "timed_out": false
+      }
+    },
+    {
+      "messages": 10000,
+      "source_metadata_bytes": 6811232,
+      "disk_bytes": 7212139,
+      "media_bytes": 0,
+      "api_requests": 0,
+      "model_calls": 0,
+      "inference_cost_usd": 0,
+      "validate": {
+        "elapsed_seconds": 3.259,
+        "peak_rss_kib": 15288,
+        "exit_code": 0,
+        "timed_out": false
+      },
+      "plan": {
+        "elapsed_seconds": 3.381,
+        "peak_rss_kib": 27312,
+        "exit_code": 0,
+        "timed_out": false
+      }
+    },
+    {
+      "messages": 100000,
+      "source_metadata_bytes": 68101232,
+      "disk_bytes": 72102229,
+      "media_bytes": 0,
+      "api_requests": 0,
+      "model_calls": 0,
+      "inference_cost_usd": 0,
+      "validate": {
+        "elapsed_seconds": 32.196,
+        "peak_rss_kib": 105624,
+        "exit_code": 0,
+        "timed_out": false
+      },
+      "plan": {
+        "elapsed_seconds": 40.687,
+        "peak_rss_kib": 221220,
+        "exit_code": 0,
+        "timed_out": false
+      }
+    }
+  ]
+}

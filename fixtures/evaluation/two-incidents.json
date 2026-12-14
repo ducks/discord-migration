@@ -1,0 +1,132 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "archive_id": "two-incidents",
+    "guild_id": "999999999999999999",
+    "exporter_version": "20261105.0.0",
+    "started_at": "2026-11-05T10:00:00Z",
+    "completed_at": "2026-11-05T10:00:00Z",
+    "cutoff": "2026-11-05T10:00:00Z",
+    "scope": {
+      "10": {
+        "state": "complete",
+        "reason": null
+      }
+    },
+    "access_observations": [
+      "synthetic authorized fixture"
+    ]
+  },
+  "channels": {
+    "10": {
+      "id": "10",
+      "name": "fixture-10",
+      "kind": "text",
+      "parent_id": null,
+      "archived": false,
+      "locked": false,
+      "tags": [],
+      "audience": "restricted-fixture",
+      "permission_evidence": {
+        "fixture": true
+      }
+    }
+  },
+  "authors": {
+    "20": {
+      "id": "20",
+      "name": "reader-20",
+      "kind": "user",
+      "avatar": null
+    },
+    "21": {
+      "id": "21",
+      "name": "reader-21",
+      "kind": "unknown",
+      "avatar": null
+    }
+  },
+  "messages": {
+    "100": {
+      "id": "100",
+      "channel_id": "10",
+      "author_id": "20",
+      "source_type": 0,
+      "content": {
+        "state": "available",
+        "value": "EU proxy returns 503"
+      },
+      "created_at": "2026-11-05T10:00:00Z",
+      "edited_at": null,
+      "reply_to": null,
+      "flags": 0,
+      "attachment_ids": [],
+      "embeds": [],
+      "observed_at": "2026-11-05T10:00:00Z",
+      "raw_page": "7715f0c6c8b8333816f363b9bd1c0ded8022024751c6f7ec19e4f87e2503178c"
+    },
+    "101": {
+      "id": "101",
+      "channel_id": "10",
+      "author_id": "21",
+      "source_type": 0,
+      "content": {
+        "state": "available",
+        "value": "The backup disk is full"
+      },
+      "created_at": "2026-11-05T10:00:00Z",
+      "edited_at": null,
+      "reply_to": null,
+      "flags": 0,
+      "attachment_ids": [],
+      "embeds": [],
+      "observed_at": "2026-11-05T10:00:00Z",
+      "raw_page": "7715f0c6c8b8333816f363b9bd1c0ded8022024751c6f7ec19e4f87e2503178c"
+    },
+    "102": {
+      "id": "102",
+      "channel_id": "10",
+      "author_id": "20",
+      "source_type": 0,
+      "content": {
+        "state": "available",
+        "value": "Proxy recovered after reload"
+      },
+      "created_at": "2026-11-05T10:00:00Z",
+      "edited_at": null,
+      "reply_to": null,
+      "flags": 0,
+      "attachment_ids": [],
+      "embeds": [],
+      "observed_at": "2026-11-05T10:00:00Z",
+      "raw_page": "7715f0c6c8b8333816f363b9bd1c0ded8022024751c6f7ec19e4f87e2503178c"
+    },
+    "103": {
+      "id": "103",
+      "channel_id": "10",
+      "author_id": "21",
+      "source_type": 0,
+      "content": {
+        "state": "available",
+        "value": "Deleted expired snapshots"
+      },
+      "created_at": "2026-11-05T10:00:00Z",
+      "edited_at": null,
+      "reply_to": null,
+      "flags": 0,
+      "attachment_ids": [],
+      "embeds": [],
+      "observed_at": "2026-11-05T10:00:00Z",
+      "raw_page": "7715f0c6c8b8333816f363b9bd1c0ded8022024751c6f7ec19e4f87e2503178c"
+    }
+  },
+  "attachments": {},
+  "raw_pages": {
+    "7715f0c6c8b8333816f363b9bd1c0ded8022024751c6f7ec19e4f87e2503178c": {
+      "path": "two-incidents-page.json",
+      "sha256": "7715f0c6c8b8333816f363b9bd1c0ded8022024751c6f7ec19e4f87e2503178c",
+      "bytes": 184
+    }
+  },
+  "checkpoints": {}
+}

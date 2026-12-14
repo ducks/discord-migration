@@ -1,0 +1,14 @@
+what = "Release a reproducible migration tool with demonstrated operational limits"
+why = "Operators need more than successful fixtures before trusting community history to a migration."
+how = "Complete a representative end-to-end rehearsal, document installation and supported capabilities, package binaries/importer/schema versions together, and publish a date-based release through the normal branch workflow."
+backup = "Keep source archives immutable. Failed or incomplete stages remain explicit and resumable; never silently promote partial output or overwrite an approved plan."
+
+[context]
+id = "011"
+status = "in_progress"
+depends_on = ["010"]
+deliverables = ["Pinned toolchain/dependencies, lint/test/install-hooks and release verification targets", "Operator guide and capability matrix with tested Discourse revision", "Benchmark report, screenshots and redacted sample migration", "Date-based release artifacts and checksums"]
+acceptance = ["Clean checkout passes offline contract tests, importer integration tests and full export-plan-review-import replay", "A representative staging guild with archived threads, private scope and interleaved chat passes reconciliation", "Load test publishes message/media volume, peak memory/disk, request totals, inference cost and completion time; no unbounded whole-guild memory requirement", "Model grouping is optional and labeled experimental until its held-out gates are met", "No credentials, private archives or live message fixtures appear in source control or release artifacts", "Release branch is merged --no-ff, tagged YYYYMMDD and published only when explicitly requested"]
+milestones = ["Spec complete: roadmap and contracts reviewed, no implementation claims", "Thread alpha after 008/009: native threads and deterministic/manual plans can migrate into a disposable target", "Grouping alpha after 005-007 gates: decision-assisted grouping preview with human approval", "Production candidate after 010-011: recovery rehearsal, fidelity report and documented limits"]
+
+implementation = "Pinned Nix toolchain, local allowlisted candidates/checksums, synthetic export-review-import replay, operator capability matrix and metadata resource benchmark are implemented. Bounded working sets and extracted-package topic/native/chat qualification passed under 015. Representative live-guild rehearsal and production-provider restore gates remain open. No release has been tagged or published."

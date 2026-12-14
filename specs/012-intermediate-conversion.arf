@@ -1,0 +1,12 @@
+what = "Convert approved Discord bundles into Discourse's native intermediate database offline"
+why = "Operators should be able to produce and inspect a portable Discourse-shaped artifact without booting Rails or writing to a target instance."
+how = "Validate the approved bundle with the Rust contract, populate a pinned native SQLite schema using Python's standard library, embed verified media bytes and emit mappings and a manifest for a separate loading step."
+backup = "Never mutate source bundles or overwrite an existing destination. Publish completed output from a private temporary directory and retain original content and source provenance."
+
+[context]
+id = "012"
+status = "implemented"
+depends_on = ["009"]
+deliverables = ["Offline IntermediateDB converter and explicit existing-user mappings", "Portable media BLOBs, native deferred references and per-part provenance", "Pinned schema/license and native reader compatibility test", "Operator instructions distinguishing conversion from target import qualification"]
+acceptance = ["No Rails boot, network call or target database is required for conversion", "Invalid approval, corrupt media and reserved placeholder collisions fail before output publication", "Original snowflakes remain exact, reviewed chunks preserve original bodies and shared category mappings stay shared", "Native Discourse migration reader accepts the database and its placeholder resolver handles links, mentions and uploads", "Categories remain restricted and the manifest retains explicit intended audiences without claiming unrepresented group grants", "Portable uploads retain hashes and do not depend on source filesystem paths", "Conversion does not automatically run the native importer or claim its account, upload and audience safety gates are satisfied"]
+limits = "Controlled target loading is implemented separately in slice 014; stock disco import remains unqualified. The schema cannot encode category group grants; its loader must apply and audit the approved policy before exposure. Conversion still loads archive metadata in memory, although media is streamed into SQLite BLOBs."

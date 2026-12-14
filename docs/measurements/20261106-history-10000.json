@@ -1,0 +1,65 @@
+{
+  "synthetic": true,
+  "generation": {
+    "synthetic": true,
+    "seed": 1,
+    "generated_initial_messages": 10000,
+    "snapshot_counts": {
+      "after": 10009,
+      "before": 10008
+    },
+    "changes": {
+      "absent": 99,
+      "added": 100,
+      "edited": 231,
+      "unchanged": 9670
+    },
+    "permission_loss_after": [
+      "32"
+    ],
+    "note": "Truth is generator evidence, never returned by the API. Absence alone is not deletion evidence to an exporter."
+  },
+  "model_calls": 0,
+  "inference_cost_usd": 0,
+  "results": [
+    {
+      "snapshot": "before",
+      "messages": 10008,
+      "api_requests": 121,
+      "metadata_bytes": 6000654,
+      "archive_disk_bytes": 17487969,
+      "export": {
+        "elapsed_seconds": 2.762,
+        "peak_rss_kib": 19888,
+        "exit_code": 0,
+        "timed_out": false
+      },
+      "validate_objects": {
+        "elapsed_seconds": 0.061,
+        "peak_rss_kib": 13688,
+        "exit_code": 0,
+        "timed_out": false
+      }
+    },
+    {
+      "snapshot": "after",
+      "messages": 8298,
+      "api_requests": 104,
+      "metadata_bytes": 4989550,
+      "archive_disk_bytes": 14577559,
+      "export": {
+        "elapsed_seconds": 2.264,
+        "peak_rss_kib": 18628,
+        "exit_code": 0,
+        "timed_out": false
+      },
+      "validate_objects": {
+        "elapsed_seconds": 0.041,
+        "peak_rss_kib": 12124,
+        "exit_code": 0,
+        "timed_out": false
+      }
+    }
+  ],
+  "limits": "Measures local generated source export and integrity checks only. No network latency, real Discord permissions, human review or Discourse import capacity claim. Export finalization still materializes metadata."
+}

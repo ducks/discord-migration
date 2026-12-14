@@ -1,0 +1,69 @@
+{
+  "synthetic": true,
+  "generated": {
+    "synthetic": true,
+    "seed": 3,
+    "generated_initial_messages": 1000,
+    "snapshot_counts": {
+      "after": 1008,
+      "before": 1008
+    },
+    "changes": {
+      "absent": 10,
+      "added": 10,
+      "edited": 24,
+      "unchanged": 966
+    },
+    "permission_loss_after": [
+      "32"
+    ],
+    "note": "Truth is generator evidence, never returned by the API. Absence alone is not deletion evidence to an exporter."
+  },
+  "phases": [
+    {
+      "phase": "export",
+      "elapsed_seconds": 0.182,
+      "peak_rss_kib": 11440,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "phase": "plan",
+      "elapsed_seconds": 0.021,
+      "peak_rss_kib": 7700,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "phase": "review",
+      "elapsed_seconds": 0.458,
+      "peak_rss_kib": 11716,
+      "revisions": 64
+    },
+    {
+      "phase": "bundle",
+      "elapsed_seconds": 0.041,
+      "peak_rss_kib": 7636,
+      "exit_code": 0,
+      "timed_out": false
+    }
+  ],
+  "conversion": {
+    "elapsed_seconds": 0.223,
+    "peak_rss_kib": 30332,
+    "exit_code": 0,
+    "timed_out": false
+  },
+  "target_apply_verify_retry": {
+    "posts": 1008,
+    "media": 12,
+    "private": true,
+    "resumed": true,
+    "verified": true,
+    "elapsed_seconds": 98.34635292785242,
+    "peak_rss_kib": 569204
+  },
+  "local_disk_bytes": 12851054,
+  "model_calls": 0,
+  "limits": "Serial local HTTP fixture; no live Discord latency. CLI peak RSS excludes driver memory. Target peak includes Rails, excludes PostgreSQL/MinIO processes. Metadata planning/review/import are still proportional to source size."
+}

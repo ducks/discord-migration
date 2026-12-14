@@ -1,0 +1,132 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "archive_id": "logs",
+    "guild_id": "999999999999999999",
+    "exporter_version": "20261105.0.0",
+    "started_at": "2026-11-05T10:00:00Z",
+    "completed_at": "2026-11-05T10:00:00Z",
+    "cutoff": "2026-11-05T10:00:00Z",
+    "scope": {
+      "10": {
+        "state": "complete",
+        "reason": null
+      }
+    },
+    "access_observations": [
+      "synthetic authorized fixture"
+    ]
+  },
+  "channels": {
+    "10": {
+      "id": "10",
+      "name": "fixture-10",
+      "kind": "text",
+      "parent_id": null,
+      "archived": false,
+      "locked": false,
+      "tags": [],
+      "audience": "restricted-fixture",
+      "permission_evidence": {
+        "fixture": true
+      }
+    }
+  },
+  "authors": {
+    "20": {
+      "id": "20",
+      "name": "reader-20",
+      "kind": "user",
+      "avatar": null
+    },
+    "21": {
+      "id": "21",
+      "name": "reader-21",
+      "kind": "unknown",
+      "avatar": null
+    }
+  },
+  "messages": {
+    "100": {
+      "id": "100",
+      "channel_id": "10",
+      "author_id": "20",
+      "source_type": 0,
+      "content": {
+        "state": "available",
+        "value": "nginx: connection refused upstream"
+      },
+      "created_at": "2026-11-05T10:00:00Z",
+      "edited_at": null,
+      "reply_to": null,
+      "flags": 0,
+      "attachment_ids": [],
+      "embeds": [],
+      "observed_at": "2026-11-05T10:00:00Z",
+      "raw_page": "fe51de8b45140fb5155f7a567b89d29fb2f48e1698724622dbf681f7cfdae111"
+    },
+    "101": {
+      "id": "101",
+      "channel_id": "10",
+      "author_id": "21",
+      "source_type": 0,
+      "content": {
+        "state": "available",
+        "value": "cargo test failed"
+      },
+      "created_at": "2026-11-05T10:00:00Z",
+      "edited_at": null,
+      "reply_to": null,
+      "flags": 0,
+      "attachment_ids": [],
+      "embeds": [],
+      "observed_at": "2026-11-05T10:00:00Z",
+      "raw_page": "fe51de8b45140fb5155f7a567b89d29fb2f48e1698724622dbf681f7cfdae111"
+    },
+    "102": {
+      "id": "102",
+      "channel_id": "10",
+      "author_id": "20",
+      "source_type": 0,
+      "content": {
+        "state": "available",
+        "value": "upstream port was wrong"
+      },
+      "created_at": "2026-11-05T10:00:00Z",
+      "edited_at": null,
+      "reply_to": null,
+      "flags": 0,
+      "attachment_ids": [],
+      "embeds": [],
+      "observed_at": "2026-11-05T10:00:00Z",
+      "raw_page": "fe51de8b45140fb5155f7a567b89d29fb2f48e1698724622dbf681f7cfdae111"
+    },
+    "103": {
+      "id": "103",
+      "channel_id": "10",
+      "author_id": "21",
+      "source_type": 0,
+      "content": {
+        "state": "available",
+        "value": "Rust test expects 42, got 41"
+      },
+      "created_at": "2026-11-05T10:00:00Z",
+      "edited_at": null,
+      "reply_to": null,
+      "flags": 0,
+      "attachment_ids": [],
+      "embeds": [],
+      "observed_at": "2026-11-05T10:00:00Z",
+      "raw_page": "fe51de8b45140fb5155f7a567b89d29fb2f48e1698724622dbf681f7cfdae111"
+    }
+  },
+  "attachments": {},
+  "raw_pages": {
+    "fe51de8b45140fb5155f7a567b89d29fb2f48e1698724622dbf681f7cfdae111": {
+      "path": "logs-page.json",
+      "sha256": "fe51de8b45140fb5155f7a567b89d29fb2f48e1698724622dbf681f7cfdae111",
+      "bytes": 184
+    }
+  },
+  "checkpoints": {}
+}

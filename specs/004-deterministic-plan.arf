@@ -1,0 +1,13 @@
+what = "Produce useful import plans without inference"
+why = "Explicit Discord structure is stronger evidence than a model and supplies a reliable baseline for ordinary chat."
+how = "Map native threads/forum posts to topics; preserve reply edges. For ordinary channels offer configurable time-gap grouping and manual assignment with every heuristic boundary recorded. Keep groups channel-local and audience-compatible."
+backup = "Keep source archives immutable. Failed or incomplete stages remain explicit and resumable; never silently promote partial output or overwrite an approved plan."
+
+[context]
+id = "004"
+status = "implemented"
+depends_on = ["001", "003"]
+deliverables = ["plan command with deterministic and native-thread modes", "Stable assignment ledger and editable identity/category maps", "Original markdown conversion policy and source link index"]
+acceptance = ["Interleaved explicit threads never merge; native thread identity survives export refresh", "Cross-channel replies remain references and do not automatically merge audiences or topics", "Every message has one assignment or explicit exclusion; ambiguous evidence remains unresolved", "Attachments, bot/webhook messages, system messages and unsupported content types have explicit policies", "Repeated planning with identical inputs/settings produces identical output hashes", "Long messages and oversized topics are split only under documented target constraints with reversible source mapping"]
+mapping = ["Discord forum channel -> category; native forum post/thread -> topic", "Ordinary channel -> category by default, with configurable hierarchy mapping for Discord category containers", "Native thread title preserved; inferred groups use neutral deterministic titles until reviewed", "One message -> one post by default; overflow chunks map one source to ordered target posts", "Message mentions become resolved target references only when mapped; otherwise preserve readable attribution without notifying", "Role/everyone mentions and notifications must not trigger during import"]
+validation_evidence = "Deterministic hash/replay, explicit older replies, channel isolation, manual interleaving, exclusions, unavailable content, size guards and non-overwriting output tested. Oversized records block review rather than silently splitting or truncating."

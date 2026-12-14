@@ -1,0 +1,26 @@
+[
+  {
+    "elapsed_seconds": 5.223,
+    "peak_rss_kib": 12428,
+    "exit_code": 0,
+    "timed_out": false,
+    "records_per_family": 1000,
+    "http_requests": 2016
+  },
+  {
+    "elapsed_seconds": 38.385,
+    "peak_rss_kib": 19180,
+    "exit_code": 0,
+    "timed_out": false,
+    "records_per_family": 10000,
+    "http_requests": 20106
+  },
+  {
+    "elapsed_seconds": 651.293,
+    "peak_rss_kib": 20300,
+    "exit_code": 0,
+    "timed_out": false,
+    "records_per_family": 100000,
+    "http_requests": 201006
+  }
+]

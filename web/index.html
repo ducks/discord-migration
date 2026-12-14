@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Discord migration review</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Migration review</h1>
+      <p id="status">Loading local archive...</p>
+      <button id="reload">Reload</button>
+      <button id="undo">Undo last edit</button>
+      <button id="export">Export revision</button>
+    </header>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <main>
+      <section>
+        <h2 id="group-heading">Conversations</h2>
+        <div id="topics"></div>
+        <button id="prev">Previous</button> <button id="next">Next</button>
+        <p id="pages"></p>
+      </section>
+      <section>
+        <h2 id="title">Select a conversation</h2>
+        <p id="audience"></p>
+        <div id="messages"></div>
+        <button id="msgprev">Previous messages</button>
+        <button id="msgnext">Next messages</button>
+        <p id="selection"></p>
+        <div class="actions">
+          <label
+            >Maximum characters per message part
+            <input id="chunk-size" type="number" min="1" value="28000"
+          /></label>
+          <button id="chunk-message">
+            Split one selected message into parts
+          </button>
+          <button id="split">Split selected into new topic</button
+          ><label>Destination topic ID <input id="destination" /></label
+          ><button id="move">Move selected</button
+          ><button id="merge">Merge current into destination</button
+          ><label>Topic title <input id="rename-title" maxlength="255" /></label
+          ><button id="rename">Rename topic</button
+          ><button id="confirm">Confirm topic grouping</button
+          ><label>Exclusion reason <input id="exclude-reason" /></label
+          ><button id="exclude">Exclude selected</button>
+        </div>
+      </section>
+    </main>
+    <section>
+      <h2>Review issues</h2>
+      <p>
+        Resolve mappings and uncertain grouping. Acknowledge source losses only
+        after reviewing what is missing.
+      </p>
+      <div id="issues"></div>
+      <button id="issueprev">Previous issues</button>
+      <button id="issuenext">Next issues</button>
+    </section>
+    <section>
+      <h2>Audience and author mappings</h2>
+      <div id="mappings"></div>
+      <button id="mapprev">Previous mappings</button>
+      <button id="mapnext">Next mappings</button>
+    </section>
+    <section>
+      <h2>Approve this revision</h2>
+      <p>
+        Approval binds the exact plan hash and target identifier. Any edit
+        clears approval. No content is published here.
+      </p>
+      <label
+        >Target instance identifier
+        <input id="target" placeholder="https://staging.example.org" /></label
+      ><label>Reviewer <input id="reviewer" /></label
+      ><button id="approve">Approve revision</button>
+    </section>
+  </body>
+</html>

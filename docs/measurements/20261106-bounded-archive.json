@@ -1,0 +1,60 @@
+{
+  "synthetic": true,
+  "measurements": [
+    {
+      "phase": "validate",
+      "records_per_family": 1000,
+      "source_bytes": 1068422,
+      "elapsed_seconds": 0.082,
+      "peak_rss_kib": 9708,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "phase": "inspect",
+      "records_per_family": 1000,
+      "source_bytes": 1068422,
+      "elapsed_seconds": 0.081,
+      "peak_rss_kib": 9992,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "phase": "validate",
+      "records_per_family": 10000,
+      "source_bytes": 10689422,
+      "elapsed_seconds": 0.584,
+      "peak_rss_kib": 17384,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "phase": "inspect",
+      "records_per_family": 10000,
+      "source_bytes": 10689422,
+      "elapsed_seconds": 0.644,
+      "peak_rss_kib": 17488,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "phase": "validate",
+      "records_per_family": 100000,
+      "source_bytes": 106989422,
+      "elapsed_seconds": 5.489,
+      "peak_rss_kib": 17500,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "phase": "inspect",
+      "records_per_family": 100000,
+      "source_bytes": 106989422,
+      "elapsed_seconds": 7.464,
+      "peak_rss_kib": 17232,
+      "exit_code": 0,
+      "timed_out": false
+    }
+  ],
+  "limits": "Archive validation/inspection only. Each volume grows channels, authors, messages, attachments, scope and access observations together. Separate process RSS excludes the streaming fixture generator. Does not qualify planning, review, conversion, target loading or maximum-size records."
+}

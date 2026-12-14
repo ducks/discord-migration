@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "single_topic": true,
+  "measurements": [
+    {
+      "phase": "plan",
+      "records_per_family": 1000000,
+      "source_bytes": 1070889422,
+      "elapsed_seconds": 108.201,
+      "peak_rss_kib": 28124,
+      "exit_code": 0,
+      "timed_out": false
+    }
+  ],
+  "limits": "Each volume grows channels, authors, messages, attachments, scope and access observations together. Separate process RSS excludes the streaming fixture generator. Does not qualify review, conversion, target loading or maximum-size records."
+}

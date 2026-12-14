@@ -1,0 +1,440 @@
+{
+  "application": {
+    "id": "99",
+    "name": "Migration mock",
+    "icon": null,
+    "description": "Synthetic contract fixture",
+    "type": null,
+    "flags": 524288,
+    "flags_new": "0",
+    "verify_key": "0000000000000000000000000000000000000000000000000000000000000000",
+    "redirect_uris": [],
+    "interactions_endpoint_url": null,
+    "role_connections_verification_url": null,
+    "owner": {
+      "id": "20",
+      "username": "Alice",
+      "avatar": null,
+      "discriminator": "0",
+      "public_flags": 0,
+      "flags": 0,
+      "global_name": null,
+      "primary_guild": null
+    },
+    "approximate_guild_count": 1,
+    "approximate_user_install_count": 0,
+    "approximate_user_authorization_count": 0,
+    "explicit_content_filter": 0,
+    "team": null,
+    "eligible_oauth2_scopes": []
+  },
+  "bot": {
+    "id": "99",
+    "username": "migration-bot",
+    "avatar": null,
+    "discriminator": "0",
+    "public_flags": 0,
+    "flags": 0,
+    "global_name": null,
+    "primary_guild": null,
+    "bot": true
+  },
+  "roles": [
+    {
+      "id": "1",
+      "name": "@everyone",
+      "permissions": "66560",
+      "position": 0,
+      "color": 0,
+      "colors": {
+        "primary_color": 0,
+        "secondary_color": null,
+        "tertiary_color": null
+      },
+      "hoist": false,
+      "managed": false,
+      "mentionable": false,
+      "icon": null,
+      "unicode_emoji": null,
+      "flags": 0
+    }
+  ],
+  "member": {
+    "avatar": null,
+    "banner": null,
+    "communication_disabled_until": null,
+    "flags": 0,
+    "joined_at": "2026-11-05T10:00:00+00:00",
+    "nick": null,
+    "pending": false,
+    "premium_since": null,
+    "roles": [],
+    "user": {
+      "id": "99",
+      "username": "migration-bot",
+      "avatar": null,
+      "discriminator": "0",
+      "public_flags": 0,
+      "flags": 0,
+      "global_name": null,
+      "primary_guild": null,
+      "bot": true
+    },
+    "mute": false,
+    "deaf": false
+  },
+  "channels": [
+    {
+      "id": "10",
+      "guild_id": "1",
+      "name": "general",
+      "type": 0,
+      "flags": 0,
+      "position": 0,
+      "permission_overwrites": []
+    },
+    {
+      "id": "11",
+      "guild_id": "1",
+      "name": "questions",
+      "type": 15,
+      "flags": 0,
+      "position": 0,
+      "permission_overwrites": []
+    },
+    {
+      "id": "12",
+      "guild_id": "1",
+      "name": "inaccessible",
+      "type": 0,
+      "flags": 0,
+      "position": 0,
+      "permission_overwrites": []
+    }
+  ],
+  "threads": [
+    {
+      "id": "30",
+      "guild_id": "1",
+      "name": "Thread 30",
+      "type": 11,
+      "flags": 0,
+      "parent_id": "10",
+      "owner_id": "20",
+      "thread_metadata": {
+        "archived": false,
+        "archive_timestamp": "2026-11-05T10:00:00+00:00",
+        "auto_archive_duration": 60,
+        "locked": false
+      },
+      "message_count": 1,
+      "member_count": 2,
+      "total_message_sent": 1
+    },
+    {
+      "id": "31",
+      "guild_id": "1",
+      "name": "Thread 31",
+      "type": 11,
+      "flags": 0,
+      "parent_id": "10",
+      "owner_id": "20",
+      "thread_metadata": {
+        "archived": true,
+        "archive_timestamp": "2026-11-05T10:00:00+00:00",
+        "auto_archive_duration": 60,
+        "locked": false
+      },
+      "message_count": 1,
+      "member_count": 2,
+      "total_message_sent": 1
+    },
+    {
+      "id": "32",
+      "guild_id": "1",
+      "name": "Thread 32",
+      "type": 12,
+      "flags": 0,
+      "parent_id": "10",
+      "owner_id": "20",
+      "thread_metadata": {
+        "archived": true,
+        "archive_timestamp": "2026-11-05T10:00:00+00:00",
+        "auto_archive_duration": 60,
+        "locked": false
+      },
+      "message_count": 1,
+      "member_count": 2,
+      "total_message_sent": 1
+    },
+    {
+      "id": "33",
+      "guild_id": "1",
+      "name": "Thread 33",
+      "type": 11,
+      "flags": 0,
+      "parent_id": "11",
+      "owner_id": "20",
+      "thread_metadata": {
+        "archived": true,
+        "archive_timestamp": "2026-11-05T10:00:00+00:00",
+        "auto_archive_duration": 60,
+        "locked": false
+      },
+      "message_count": 1,
+      "member_count": 2,
+      "total_message_sent": 1
+    },
+    {
+      "id": "34",
+      "guild_id": "1",
+      "name": "Older archived thread",
+      "type": 11,
+      "flags": 0,
+      "parent_id": "10",
+      "owner_id": "20",
+      "thread_metadata": {
+        "archived": true,
+        "archive_timestamp": "2026-11-04T10:00:00+00:00",
+        "auto_archive_duration": 60,
+        "locked": false
+      },
+      "message_count": 0,
+      "member_count": 2,
+      "total_message_sent": 0
+    }
+  ],
+  "messages": [
+    {
+      "id": "100",
+      "channel_id": "10",
+      "author": {
+        "id": "20",
+        "username": "Alice",
+        "avatar": null,
+        "discriminator": "0",
+        "public_flags": 0,
+        "flags": 0,
+        "global_name": null,
+        "primary_guild": null
+      },
+      "type": 0,
+      "content": "Backup failed 🚨",
+      "timestamp": "2026-11-05T10:00:00+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "components": [],
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false
+    },
+    {
+      "id": "101",
+      "channel_id": "10",
+      "author": {
+        "id": "21",
+        "username": "Bob",
+        "avatar": null,
+        "discriminator": "0",
+        "public_flags": 0,
+        "flags": 0,
+        "global_name": null,
+        "primary_guild": null
+      },
+      "type": 0,
+      "content": "When is the release?",
+      "timestamp": "2026-11-05T10:00:00+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "components": [],
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false
+    },
+    {
+      "id": "102",
+      "channel_id": "10",
+      "author": {
+        "id": "22",
+        "username": "Carol",
+        "avatar": null,
+        "discriminator": "0",
+        "public_flags": 0,
+        "flags": 0,
+        "global_name": null,
+        "primary_guild": null
+      },
+      "type": 0,
+      "content": "Increasing the timeout fixed mine.",
+      "timestamp": "2026-11-05T10:00:00+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "components": [],
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false,
+      "message_reference": {
+        "type": 0,
+        "message_id": "100",
+        "channel_id": "10",
+        "guild_id": "1"
+      }
+    },
+    {
+      "id": "103",
+      "channel_id": "10",
+      "author": {
+        "id": "20",
+        "username": "Alice",
+        "avatar": null,
+        "discriminator": "0",
+        "public_flags": 0,
+        "flags": 0,
+        "global_name": null,
+        "primary_guild": null
+      },
+      "type": 0,
+      "content": "",
+      "timestamp": "2026-11-05T10:00:00+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [
+        {
+          "id": "40",
+          "filename": "example.txt",
+          "size": 19,
+          "url": "https://cdn.discordapp.com/attachments/10/40/example.txt",
+          "proxy_url": "https://media.discordapp.net/attachments/10/40/example.txt",
+          "content_type": "text/plain"
+        }
+      ],
+      "embeds": [],
+      "components": [],
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false
+    },
+    {
+      "id": "104",
+      "channel_id": "30",
+      "author": {
+        "id": "20",
+        "username": "Alice",
+        "avatar": null,
+        "discriminator": "0",
+        "public_flags": 0,
+        "flags": 0,
+        "global_name": null,
+        "primary_guild": null
+      },
+      "type": 0,
+      "content": "Native thread discussion",
+      "timestamp": "2026-11-05T10:00:00+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "components": [],
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false
+    },
+    {
+      "id": "105",
+      "channel_id": "31",
+      "author": {
+        "id": "21",
+        "username": "Bob",
+        "avatar": null,
+        "discriminator": "0",
+        "public_flags": 0,
+        "flags": 0,
+        "global_name": null,
+        "primary_guild": null
+      },
+      "type": 0,
+      "content": "Archived public discussion",
+      "timestamp": "2026-11-05T10:00:00+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "components": [],
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false
+    },
+    {
+      "id": "106",
+      "channel_id": "32",
+      "author": {
+        "id": "22",
+        "username": "Carol",
+        "avatar": null,
+        "discriminator": "0",
+        "public_flags": 0,
+        "flags": 0,
+        "global_name": null,
+        "primary_guild": null
+      },
+      "type": 0,
+      "content": "Archived private discussion",
+      "timestamp": "2026-11-05T10:00:00+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "components": [],
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false
+    },
+    {
+      "id": "107",
+      "channel_id": "33",
+      "author": {
+        "id": "20",
+        "username": "Alice",
+        "avatar": null,
+        "discriminator": "0",
+        "public_flags": 0,
+        "flags": 0,
+        "global_name": null,
+        "primary_guild": null
+      },
+      "type": 0,
+      "content": "Forum question",
+      "timestamp": "2026-11-05T10:00:00+00:00",
+      "edited_timestamp": null,
+      "flags": 0,
+      "mentions": [],
+      "mention_roles": [],
+      "attachments": [],
+      "embeds": [],
+      "components": [],
+      "pinned": false,
+      "mention_everyone": false,
+      "tts": false
+    }
+  ]
+}

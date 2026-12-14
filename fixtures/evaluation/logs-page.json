@@ -1,0 +1,1 @@
+{"synthetic_messages": [["nginx: connection refused upstream", "nginx"], ["cargo test failed", "rust"], ["upstream port was wrong", "nginx"], ["Rust test expects 42, got 41", "rust"]]}

@@ -1,0 +1,14 @@
+what = "Define and validate the archive and plan contracts before implementing network operations"
+why = "Stable source IDs and explicit completeness states make every subsequent stage replayable and auditable."
+how = "Implement typed versioned schemas, fixture generation, validation and deterministic hashing in the Rust library; expose inspect and validate commands. Document the Ruby interchange independently of SQLite internals."
+backup = "Keep source archives immutable. Failed or incomplete stages remain explicit and resumable; never silently promote partial output or overwrite an approved plan."
+
+[context]
+id = "001"
+status = "implemented"
+depends_on = ["000"]
+deliverables = ["Cargo workspace and locked dependencies; CLI errors and exit codes", "Archive schema and portable approved-plan JSONL bundle", "Synthetic fixtures for interleaving, missing authors, archived threads and attachment-only messages", "Schema version checks, integrity validation and stable IDs"]
+acceptance = ["Round-trip Unicode, markdown, large Discord snowflakes and UTC timestamps without loss", "Unknown major schemas fail before mutation; additive optional fields have documented behavior", "Missing/corrupt objects and dangling references produce actionable validation errors", "Fixture validation proves coverage accounting and deterministic canonical hashes", "Empty legitimate bodies are distinct from unavailable message content"]
+archive_fields = ["manifest: schema version, archive UUID, guild ID, exporter version, selected scope, started/completed timestamps, cutoff, access observations, per-resource status and hashes", "message: guild/channel/thread/message IDs as strings, source type, author ID, original content, created/edited UTC times, reply ID, flags, attachment IDs, embeds, observed version and raw-page provenance", "author: Discord ID, observed names/avatar and bot/webhook/deleted state; no invented source email", "channel/thread: IDs, parent, name, type, tags, archived/locked state and audience evidence", "attachment: source ID, filename, declared MIME/size, downloaded hash/size, fetch state and reason", "checkpoint: endpoint, opaque pagination state, durable page transaction, retries and last error"]
+plan_fields = ["plan UUID/revision/hash, archive manifest hash, schema and grouping versions", "categories and explicit audience mapping; identity mappings; ordered topics and posts", "post source IDs, preserved author/time/body, reply/link map and attachment object hashes", "assignments, exclusions, unresolved cases, title origin and reviewer edits", "approval record binds exact plan hash, scope exceptions and target identity"]
+completeness = "complete, partial, inaccessible, failed and excluded are distinct. Complete always means complete for the declared observable scope, never all server history."

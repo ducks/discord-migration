@@ -1,0 +1,35 @@
+{
+  "baseline_sha256": "0936b66a9671bc7187041b1a52a7f5cdb8a078d6fccf7eebe8611837db868e90",
+  "stages": [
+    {
+      "stage": "category",
+      "resumed": {
+        "users": 4,
+        "categories": 3,
+        "posts": 6,
+        "markers": 10
+      },
+      "restored": {
+        "users": 2,
+        "categories": 1,
+        "posts": 0,
+        "markers": 0
+      }
+    },
+    {
+      "stage": "post",
+      "resumed": {
+        "users": 4,
+        "categories": 3,
+        "posts": 6,
+        "markers": 10
+      },
+      "restored": {
+        "users": 2,
+        "categories": 1,
+        "posts": 0,
+        "markers": 0
+      }
+    }
+  ]
+}

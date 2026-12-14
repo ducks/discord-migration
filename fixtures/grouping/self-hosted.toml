@@ -1,0 +1,14 @@
+# An OpenAI-compatible chat endpoint you run yourself, such as vLLM serving an
+# open-weight model, so community content goes only to your own server.
+# LLM_ENDPOINT is the chat completions URL; LLM_API_KEY its API key.
+model = "Qwen/Qwen3.8-Flash-Next"
+protocol = "chat"
+threshold = 0.75
+endpoint_env = "LLM_ENDPOINT"
+api_key_env = "LLM_API_KEY"
+max_tokens = 4096
+unpriced = true
+requests_per_second = 2
+
+[extra_body]
+temperature = 0

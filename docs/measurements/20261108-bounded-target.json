@@ -1,0 +1,326 @@
+[
+  {
+    "stage": "apply",
+    "destination": "topics",
+    "counts": [
+      102,
+      102,
+      202,
+      1201,
+      0,
+      0
+    ],
+    "source_messages": 100,
+    "source_channels": 100,
+    "source_authors": 100,
+    "elapsed_seconds": 17.43296424811706,
+    "peak_rss_kib": 434456,
+    "existing_target_posts": 1000
+  },
+  {
+    "stage": "verify",
+    "destination": "topics",
+    "counts": [
+      102,
+      102,
+      202,
+      1201,
+      0,
+      0
+    ],
+    "source_messages": 100,
+    "source_channels": 100,
+    "source_authors": 100,
+    "elapsed_seconds": 1.2532406121026725,
+    "peak_rss_kib": 268872,
+    "existing_target_posts": 1000
+  },
+  {
+    "stage": "retry",
+    "destination": "topics",
+    "counts": [
+      102,
+      102,
+      202,
+      1201,
+      0,
+      0
+    ],
+    "source_messages": 100,
+    "source_channels": 100,
+    "source_authors": 100,
+    "elapsed_seconds": 4.653383766999468,
+    "peak_rss_kib": 424040,
+    "existing_target_posts": 1000
+  },
+  {
+    "stage": "apply",
+    "destination": "chat",
+    "counts": [
+      102,
+      102,
+      102,
+      1101,
+      100,
+      100
+    ],
+    "source_messages": 100,
+    "source_channels": 100,
+    "source_authors": 100,
+    "elapsed_seconds": 15.662835912080482,
+    "peak_rss_kib": 472880,
+    "existing_target_posts": 1000
+  },
+  {
+    "stage": "verify",
+    "destination": "chat",
+    "counts": [
+      102,
+      102,
+      102,
+      1101,
+      100,
+      100
+    ],
+    "source_messages": 100,
+    "source_channels": 100,
+    "source_authors": 100,
+    "elapsed_seconds": 1.5308738199528307,
+    "peak_rss_kib": 261424,
+    "existing_target_posts": 1000
+  },
+  {
+    "stage": "retry",
+    "destination": "chat",
+    "counts": [
+      102,
+      102,
+      102,
+      1101,
+      100,
+      100
+    ],
+    "source_messages": 100,
+    "source_channels": 100,
+    "source_authors": 100,
+    "elapsed_seconds": 6.794716792181134,
+    "peak_rss_kib": 427804,
+    "existing_target_posts": 1000
+  },
+  {
+    "stage": "apply",
+    "destination": "topics",
+    "counts": [
+      1002,
+      1002,
+      2002,
+      12001,
+      0,
+      0
+    ],
+    "source_messages": 1000,
+    "source_channels": 1000,
+    "source_authors": 1000,
+    "elapsed_seconds": 162.9665773450397,
+    "peak_rss_kib": 519148,
+    "existing_target_posts": 10000
+  },
+  {
+    "stage": "verify",
+    "destination": "topics",
+    "counts": [
+      1002,
+      1002,
+      2002,
+      12001,
+      0,
+      0
+    ],
+    "source_messages": 1000,
+    "source_channels": 1000,
+    "source_authors": 1000,
+    "elapsed_seconds": 12.441401382908225,
+    "peak_rss_kib": 273924,
+    "existing_target_posts": 10000
+  },
+  {
+    "stage": "retry",
+    "destination": "topics",
+    "counts": [
+      1002,
+      1002,
+      2002,
+      12001,
+      0,
+      0
+    ],
+    "source_messages": 1000,
+    "source_channels": 1000,
+    "source_authors": 1000,
+    "elapsed_seconds": 35.674043047009036,
+    "peak_rss_kib": 460472,
+    "existing_target_posts": 10000
+  },
+  {
+    "stage": "apply",
+    "destination": "chat",
+    "counts": [
+      1002,
+      1002,
+      1002,
+      11001,
+      1000,
+      1000
+    ],
+    "source_messages": 1000,
+    "source_channels": 1000,
+    "source_authors": 1000,
+    "elapsed_seconds": 128.78450265992433,
+    "peak_rss_kib": 488236,
+    "existing_target_posts": 10000
+  },
+  {
+    "stage": "verify",
+    "destination": "chat",
+    "counts": [
+      1002,
+      1002,
+      1002,
+      11001,
+      1000,
+      1000
+    ],
+    "source_messages": 1000,
+    "source_channels": 1000,
+    "source_authors": 1000,
+    "elapsed_seconds": 10.008555619046092,
+    "peak_rss_kib": 280964,
+    "existing_target_posts": 10000
+  },
+  {
+    "stage": "retry",
+    "destination": "chat",
+    "counts": [
+      1002,
+      1002,
+      1002,
+      11001,
+      1000,
+      1000
+    ],
+    "source_messages": 1000,
+    "source_channels": 1000,
+    "source_authors": 1000,
+    "elapsed_seconds": 43.605382347945124,
+    "peak_rss_kib": 470972,
+    "existing_target_posts": 10000
+  },
+  {
+    "stage": "apply",
+    "destination": "topics",
+    "counts": [
+      10002,
+      10002,
+      20002,
+      120001,
+      0,
+      0
+    ],
+    "source_messages": 10000,
+    "source_channels": 10000,
+    "source_authors": 10000,
+    "elapsed_seconds": 1535.1054887089413,
+    "peak_rss_kib": 528664,
+    "existing_target_posts": 100000
+  },
+  {
+    "stage": "verify",
+    "destination": "topics",
+    "counts": [
+      10002,
+      10002,
+      20002,
+      120001,
+      0,
+      0
+    ],
+    "source_messages": 10000,
+    "source_channels": 10000,
+    "source_authors": 10000,
+    "elapsed_seconds": 231.70475744106807,
+    "peak_rss_kib": 332052,
+    "existing_target_posts": 100000
+  },
+  {
+    "stage": "retry",
+    "destination": "topics",
+    "counts": [
+      10002,
+      10002,
+      20002,
+      120001,
+      0,
+      0
+    ],
+    "source_messages": 10000,
+    "source_channels": 10000,
+    "source_authors": 10000,
+    "elapsed_seconds": 481.8476502171252,
+    "peak_rss_kib": 491012,
+    "existing_target_posts": 100000
+  },
+  {
+    "stage": "apply",
+    "destination": "chat",
+    "counts": [
+      10002,
+      10002,
+      10002,
+      110001,
+      10000,
+      10000
+    ],
+    "source_messages": 10000,
+    "source_channels": 10000,
+    "source_authors": 10000,
+    "elapsed_seconds": 1368.6580864451826,
+    "peak_rss_kib": 523556,
+    "existing_target_posts": 100000
+  },
+  {
+    "stage": "verify",
+    "destination": "chat",
+    "counts": [
+      10002,
+      10002,
+      10002,
+      110001,
+      10000,
+      10000
+    ],
+    "source_messages": 10000,
+    "source_channels": 10000,
+    "source_authors": 10000,
+    "elapsed_seconds": 177.92496720491908,
+    "peak_rss_kib": 316784,
+    "existing_target_posts": 100000
+  },
+  {
+    "stage": "retry",
+    "destination": "chat",
+    "counts": [
+      10002,
+      10002,
+      10002,
+      110001,
+      10000,
+      10000
+    ],
+    "source_messages": 10000,
+    "source_channels": 10000,
+    "source_authors": 10000,
+    "elapsed_seconds": 601.8556893139612,
+    "peak_rss_kib": 484648,
+    "existing_target_posts": 100000
+  }
+]

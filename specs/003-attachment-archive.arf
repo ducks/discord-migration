@@ -1,0 +1,13 @@
+what = "Download and verify attachment binaries as part of export"
+why = "Discord-hosted URLs are not a durable migration archive and retries must not exhaust local resources."
+how = "Queue downloads immediately as pages arrive, store content-addressed objects, refresh expired source URLs through authorized message reads where possible, and keep explicit missing-media records."
+backup = "Keep source archives immutable. Failed or incomplete stages remain explicit and resumable; never silently promote partial output or overwrite an approved plan."
+
+[context]
+id = "003"
+status = "implemented"
+depends_on = ["002"]
+deliverables = ["Bounded downloader with disk/size budgets and hash verification", "Attachment and optional avatar/custom-emoji object store", "Offline media validation and export-space estimator"]
+acceptance = ["Expired URLs, 404s, truncation, filename collisions, MIME mismatches and interrupted downloads have fixture coverage", "No absolute path or traversal filename can escape the archive root", "Credentials are never forwarded to attachment hosts; redirects and remote addresses are checked", "Storage-full stops safely with resumable state; partial files never appear as complete objects", "Each missing attachment blocks normal approval unless the operator acknowledges that specific loss", "Import can run without fetching attachment URLs"]
+policy = ["Default fetch only approved Discord media origins; do not crawl arbitrary links or embed URLs", "Size-limited optional media remains explicitly skipped, not silently dropped", "Store original filenames as metadata; hash-based paths prevent collisions", "Respect target upload limits in planning; do not truncate or resize original media silently"]
+validation_evidence = "Local HTTP tests cover valid downloads, expired URL refresh, missing media, MIME mismatch, byte budgets and truncated-download resume. Live CDN behavior remains a release gate; optional avatar/emoji fetching is deferred."

@@ -1,0 +1,12 @@
+what = "Import Discord channel history into Discourse chat"
+why = "Some communities want to preserve channels and threads as chat instead of turning conversations into forum topics."
+how = "Bind a chat destination into the reviewed plan, reuse source export and identity/media handling, and add a pinned Rails chat writer with historical timestamps, private staging and resumable checkpoints."
+backup = "Keep topic imports as the default, reject destination overrides and unsupported native conversion, retain immutable source bundles and require target retention disabled before writes."
+
+[context]
+id = "016"
+status = "implemented"
+depends_on = ["008"]
+deliverables = ["Chat destination planning flag and approval binding", "Channel, thread, message, reply and upload writer", "Target preflight, reconciliation and retry checks", "Real Rails integration tests and operator documentation"]
+acceptance = ["Existing topic plan hashes remain unchanged", "Chat plans bypass conversation grouping and forum topic-count limits", "Private threads cannot be widened into parent channel audiences", "Imported history retains authors, timestamps, native thread membership and same-thread replies", "Staging channels are staff-only and imports do not notify or auto-join users", "Retention and destination mismatches fail before target writes", "Media stays private and verified by fetched bytes", "Checkpoint interruptions roll back and retries do not duplicate records"]
+limits = "Uses the pinned Rails adapter, not native IntermediateDB. Per-channel mixed destinations and DM imports are outside this change. Whole-pipeline bounded memory remains tracked by spec015."

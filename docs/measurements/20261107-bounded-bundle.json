@@ -1,0 +1,50 @@
+[
+  {
+    "elapsed_seconds": 0.343,
+    "peak_rss_kib": 11608,
+    "exit_code": 0,
+    "timed_out": false,
+    "phase": "bundle",
+    "records_per_family": 1000
+  },
+  {
+    "elapsed_seconds": 0.222,
+    "peak_rss_kib": 11676,
+    "exit_code": 0,
+    "timed_out": false,
+    "phase": "validate-bundle",
+    "records_per_family": 1000
+  },
+  {
+    "elapsed_seconds": 3.157,
+    "peak_rss_kib": 19092,
+    "exit_code": 0,
+    "timed_out": false,
+    "phase": "bundle",
+    "records_per_family": 10000
+  },
+  {
+    "elapsed_seconds": 2.091,
+    "peak_rss_kib": 18876,
+    "exit_code": 0,
+    "timed_out": false,
+    "phase": "validate-bundle",
+    "records_per_family": 10000
+  },
+  {
+    "elapsed_seconds": 45.047,
+    "peak_rss_kib": 20552,
+    "exit_code": 0,
+    "timed_out": false,
+    "phase": "bundle",
+    "records_per_family": 100000
+  },
+  {
+    "elapsed_seconds": 28.363,
+    "peak_rss_kib": 20960,
+    "exit_code": 0,
+    "timed_out": false,
+    "phase": "validate-bundle",
+    "records_per_family": 100000
+  }
+]

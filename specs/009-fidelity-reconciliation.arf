@@ -1,0 +1,13 @@
+what = "Verify links, uploads, replies and semantic coverage after import"
+why = "Matching row counts alone does not establish a faithful or navigable migration."
+how = "Resolve source-to-target links after all posts exist, retain inaccessible reference placeholders, and compare approved bundle inventory with actual target records and rendered content."
+backup = "Keep source archives immutable. Failed or incomplete stages remain explicit and resumable; never silently promote partial output or overwrite an approved plan."
+
+[context]
+id = "009"
+status = "implemented"
+depends_on = ["008"]
+deliverables = ["Second-pass internal link and reply rewriting", "Fidelity report including unsupported Discord features", "Source-to-target lookup/export for operator auditing"]
+acceptance = ["Cross-topic reply links resolve to the right post; missing/out-of-scope references remain labeled rather than guessed", "All imported binary hashes match archived objects or an explicitly recorded target transformation", "Spoilers, code fences, Unicode, mentions, custom emoji and attachment-only messages have rendering checks", "Reaction counts are not fabricated as Discourse likes; polls/stickers/embeds/system events have documented preserved-text or attachment representations", "Stable grouping of message chunks preserves links to the first target post and records every additional part", "Discourse post/topic length and rate-limit settings are preflighted and any required splitting is reviewed before import", "Source message exclusions and missing features reconcile exactly with the approval record"]
+
+implementation = "Second-pass reference rendering, reviewed Unicode text partitions, exact source-to-target part mapping and read-only reconciliation are implemented. Real Discourse/MinIO tests cover SVG transformations and target corruption; conservative Markdown and custom-emoji limitations are documented in docs/fidelity.md."

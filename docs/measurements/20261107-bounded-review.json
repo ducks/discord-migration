@@ -1,0 +1,53 @@
+[
+  {
+    "measurements": [
+      {
+        "phase": "edit-and-undo",
+        "seconds": 0.708,
+        "peak_rss_kib": 14964
+      },
+      {
+        "phase": "restart",
+        "seconds": 0.64,
+        "peak_rss_kib": 14628
+      }
+    ],
+    "journal_bytes": 3518965,
+    "records_per_family": 1000,
+    "edits": 8
+  },
+  {
+    "measurements": [
+      {
+        "phase": "edit-and-undo",
+        "seconds": 13.031,
+        "peak_rss_kib": 25916
+      },
+      {
+        "phase": "restart",
+        "seconds": 13.967,
+        "peak_rss_kib": 24040
+      }
+    ],
+    "journal_bytes": 63365452,
+    "records_per_family": 10000,
+    "edits": 16
+  },
+  {
+    "measurements": [
+      {
+        "phase": "edit-and-undo",
+        "seconds": 249.03,
+        "peak_rss_kib": 38652
+      },
+      {
+        "phase": "restart",
+        "seconds": 306.208,
+        "peak_rss_kib": 24548
+      }
+    ],
+    "journal_bytes": 1199897060,
+    "records_per_family": 100000,
+    "edits": 32
+  }
+]

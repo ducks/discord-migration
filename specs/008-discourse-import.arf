@@ -1,0 +1,16 @@
+what = "Import an approved bundle through the Discourse import framework"
+why = "A target-side importer can preserve dates and attribution while avoiding REST rate limits and reproducing established migration behavior."
+how = "Implement a Ruby adapter consuming the portable bundle with read-only source validation, target capability checks, explicit source-to-target mappings and checkpointed writes. Test against a disposable Discourse instance."
+backup = "Keep source archives immutable. Failed or incomplete stages remain explicit and resumable; never silently promote partial output or overwrite an approved plan."
+
+[context]
+id = "008"
+status = "implemented"
+depends_on = ["007"]
+deliverables = ["Target importer and preflight/dry-run reports", "Users/groups/categories/topics/posts/uploads with durable ID mappings", "Import completion report and safe-resume behavior"]
+acceptance = ["Import native threads and model/manual groups with original author and creation time intact", "Never match identities by display name; use explicit mapping or verified Discord associated-account ID, otherwise create documented non-login placeholders", "Missing source email does not create a working or guessed address or send invites/password-reset mail", "Restricted source channels cannot become public without explicit per-scope audience approval; unknown audiences block import", "No welcome emails, digests, mention notifications or webhooks are emitted by the tested import path", "Crash between target creation and checkpoint does not duplicate records on retry; target import markers and mapping writes support recovery", "Rerunning an identical approved bundle produces zero duplicate records; changed revisions require a delta plan", "Post-import assertions verify counts, ownership, dates and actual category visibility with representative users"]
+identity = "Namespace import IDs by source guild/archive lineage, entity kind and original ID. Split messages use stable part IDs. Bot/webhook/system authors remain distinguishable. Preserve rename observations without making usernames identity keys."
+permissions = "Map Discord roles to selected Discourse groups explicitly; never map administrator/moderator permissions automatically. Because permission models differ, use restricted staging categories until the audience is verified."
+target_policy = "Support one explicitly recorded Discourse revision initially; validate current importer interfaces in ~/discourse/discourse and test with ~/discourse/dv. Preserve source edited_at in provenance if the target cannot reproduce edit history without fabrication."
+
+implementation = "Pinned core integration tests pass against a dedicated dv test database and a real loopback MinIO server. Categories remain staff-only until slice 010; groups are explicitly mapped existing target groups. Secure external uploads are required for attachment staging."

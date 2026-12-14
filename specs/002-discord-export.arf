@@ -1,0 +1,13 @@
+what = "Export selected Discord history through a resumable bot-based reader"
+why = "Messages, archived threads and expiring attachment references must be captured before grouping can be trustworthy."
+how = "Discover permissions and scope, record a cutoff, paginate messages and active/archived accessible threads, and checkpoint only after durable storage. Honor route/global rate limits and bounded retry budgets."
+backup = "Keep source archives immutable. Failed or incomplete stages remain explicit and resumable; never silently promote partial output or overwrite an approved plan."
+
+[context]
+id = "002"
+status = "implemented"
+depends_on = ["001"]
+deliverables = ["doctor and export commands; bot credentials supplied through environment", "Discovery and message adapters with captured-response tests", "Per-channel/thread export coverage and resume reports", "Snapshot refresh produces a new archive revision"]
+acceptance = ["Interrupt at every page boundary and resume with no lost or duplicate message IDs", "Enumerate forum posts and accessible archived/public/private threads using their appropriate endpoints", "Handle 429 retry_after, network errors and 5xx with bounded backoff; treat 401/403 as explicit access failures", "Detect disabled content access without mistaking it for an empty channel or empty legitimate message", "Record inaccessible replies/threads and permission changes; never claim they were exported", "An edit during export is recorded as an observation; no claim of an atomic historical snapshot"]
+constraints = ["Use an authorized bot, never a personal-account token", "Permissions and privileged intents are checked against current Discord documentation during implementation", "A fixed upper cutoff excludes new messages; edits/deletions during the scan still require a final delta pass", "Do not infer deletion from absent IDs unless a specific observation establishes it", "Do not unarchive, post to or mutate the Discord source", "Export source permissions as evidence; they are not a directly executable Discourse permission policy"]
+validation_evidence = "8 Rust tests and 4 Python schema/HTTP integration tests; live Discord smoke test remains a release gate. SQLite export is incremental; final JSON materialization remains a documented large-run limit."

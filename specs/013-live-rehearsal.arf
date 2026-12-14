@@ -1,0 +1,12 @@
+what = "Prepare a bounded live Discord rehearsal with synthetic source content"
+why = "A private guild populated with known content can expose live API differences before a community migration."
+how = "Preview a small fixture without network access, explicitly seed a confirmed guild through the bot API, journal writes and reconcile a real exporter archive against the known source."
+backup = "Never delete existing Discord resources. Record writes before sending and refuse ambiguous retries. Retain source journals and use disposable target staging."
+
+[context]
+id = "013"
+status = "implemented"
+depends_on = ["002", "003", "010"]
+deliverables = ["No-network preview and explicitly enabled private-guild seeder", "Durable create journal with conservative retry and resume handling", "Seed-to-export reconciliation and local HTTP tests", "First live trial operator handoff"]
+acceptance = ["Preview requires no token and makes no network calls", "Live writes require matching guild confirmation and never accept a custom token destination", "Seeded channels are restricted, mentions suppressed, and existing channels unchanged", "Rate limits delay requests; lost write responses never blindly create duplicates", "A completed seed can be rerun without duplicate writes", "The actual exporter round-trips known content, replies, archived threads and attachment bytes through a local HTTP fixture"]
+limits = "Real Discord permissions, timestamps, API responses and human member identity behavior still require an authorized test guild. Seeder accounts are bots, not simulated human identities. Native target loading remains separately unqualified."

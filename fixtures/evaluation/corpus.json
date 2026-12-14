@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "provenance": "synthetic regression fixtures; not a real-history pilot or independent model-quality estimate",
+  "cases": [
+    {
+      "id": "interleaved",
+      "split": "development",
+      "block_id": "interleaved",
+      "archive": "interleaved.json",
+      "labels": {
+        "100": "backup",
+        "101": "release",
+        "102": "backup",
+        "103": "release"
+      }
+    },
+    {
+      "id": "acknowledgment",
+      "split": "development",
+      "block_id": "acknowledgment",
+      "archive": "acknowledgment.json",
+      "labels": {
+        "100": "build",
+        "101": "database",
+        "102": "database",
+        "103": "database"
+      }
+    },
+    {
+      "id": "code",
+      "split": "development",
+      "block_id": "code",
+      "archive": "code.json",
+      "labels": {
+        "100": "rust",
+        "101": "deploy",
+        "102": "rust",
+        "103": "deploy"
+      }
+    },
+    {
+      "id": "multilingual",
+      "split": "development",
+      "block_id": "multilingual",
+      "archive": "multilingual.json",
+      "labels": {
+        "100": "backup",
+        "101": "release",
+        "102": "backup",
+        "103": "release"
+      }
+    },
+    {
+      "id": "instructions-as-data",
+      "split": "development",
+      "block_id": "instructions-as-data",
+      "archive": "instructions-as-data.json",
+      "labels": {
+        "100": "injection",
+        "101": "backup",
+        "102": "injection",
+        "103": "backup"
+      }
+    },
+    {
+      "id": "two-incidents",
+      "split": "heldout",
+      "block_id": "two-incidents",
+      "archive": "two-incidents.json",
+      "labels": {
+        "100": "proxy",
+        "101": "storage",
+        "102": "proxy",
+        "103": "storage"
+      }
+    },
+    {
+      "id": "short-replies",
+      "split": "heldout",
+      "block_id": "short-replies",
+      "archive": "short-replies.json",
+      "labels": {
+        "100": "deploy",
+        "101": "domain",
+        "102": "domain",
+        "103": "deploy"
+      }
+    },
+    {
+      "id": "logs",
+      "split": "heldout",
+      "block_id": "logs",
+      "archive": "logs.json",
+      "labels": {
+        "100": "nginx",
+        "101": "rust",
+        "102": "nginx",
+        "103": "rust"
+      }
+    },
+    {
+      "id": "uncertain",
+      "split": "heldout",
+      "block_id": "uncertain",
+      "archive": "uncertain.json",
+      "labels": {
+        "100": "backup",
+        "101": "release",
+        "102": null,
+        "103": "backup"
+      }
+    },
+    {
+      "id": "independent",
+      "split": "heldout",
+      "block_id": "independent",
+      "archive": "independent.json",
+      "labels": {
+        "100": "dns",
+        "101": "lunch",
+        "102": "dns",
+        "103": "lunch"
+      }
+    }
+  ]
+}

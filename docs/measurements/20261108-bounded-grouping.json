@@ -1,0 +1,56 @@
+[
+  {
+    "elapsed_seconds": 0.829,
+    "peak_rss_kib": 12148,
+    "exit_code": 0,
+    "timed_out": false,
+    "records_per_family": 1000,
+    "phase": "channels",
+    "live_model_calls": 0
+  },
+  {
+    "elapsed_seconds": 1.447,
+    "peak_rss_kib": 8148,
+    "exit_code": 0,
+    "timed_out": false,
+    "records_per_family": 1000,
+    "phase": "conversation",
+    "live_model_calls": 0
+  },
+  {
+    "elapsed_seconds": 6.423,
+    "peak_rss_kib": 18284,
+    "exit_code": 0,
+    "timed_out": false,
+    "records_per_family": 10000,
+    "phase": "channels",
+    "live_model_calls": 0
+  },
+  {
+    "elapsed_seconds": 7.557,
+    "peak_rss_kib": 15276,
+    "exit_code": 0,
+    "timed_out": false,
+    "records_per_family": 10000,
+    "phase": "conversation",
+    "live_model_calls": 0
+  },
+  {
+    "elapsed_seconds": 61.512,
+    "peak_rss_kib": 28788,
+    "exit_code": 0,
+    "timed_out": false,
+    "records_per_family": 100000,
+    "phase": "channels",
+    "live_model_calls": 0
+  },
+  {
+    "elapsed_seconds": 45.32,
+    "peak_rss_kib": 22392,
+    "exit_code": 0,
+    "timed_out": false,
+    "records_per_family": 100000,
+    "phase": "conversation",
+    "live_model_calls": 0
+  }
+]
