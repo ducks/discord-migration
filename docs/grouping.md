@@ -104,6 +104,37 @@ A fresh run on 2026-12-14, after excluding pure acknowledgements, scored 1.00 / 
 with no false merges (31 topics, 95 calls, 10 topics tagged `uncertain-grouping`).
 Also a single run.
 
+## Merge pass
+
+The per-message pass rarely joins unrelated conversations but often splits one that
+drifts or is interrupted: each piece looks like a reasonable topic, so splits hide
+well and cost recall. A `[merge]` table in the grouping config adds a second pass.
+Each inferred topic, in order of its first message, is shown with up to
+`candidates` (default 4) earlier topics of its channel still active within
+`recent_seconds`, each as its title plus opening two and latest messages (`messages`,
+default 8). The model answers `separate` or the candidate it continues, with a
+confidence and optionally a title for the combined conversation. A join needs
+`threshold` (default 0.85), set above the per-message threshold because a wrong
+merge mixes conversations.
+
+Topics only ever join whole; no message moves on its own. Native threads and manual
+assignments are never offered. An uncertain message whose topic joins another, or is
+joined, is placed and loses its `uncertain-grouping` tag. A failed call leaves its
+topic separate, the pre-merge state, and is counted in the command's `merge` summary.
+Merge requests are versioned `merge-v1` and recorded under `records/merge/`, keyed by
+the topic's first message, so they replay like the first pass. The pass needs the chat
+protocol and makes at most one call per topic.
+
+On the rehearsal export (2026-12-14, self-hosted Qwen Flash-Next, three runs over the
+same recorded first pass): pair recall rose from .747 to .820-.843, with precision
+1.00, 1.00 and .970 (one wrong merge of 10 pairs). 23 decisions per run, 2 or 3
+merges; topics fell from 31 to 28-29 and topics tagged `uncertain-grouping` from 10
+to 7-9. Clear splits (a follow-up question, a talk proposal after its CFP) were
+rejoined in every run at .82-.95. The remaining errors were all in the planning
+channel, seeded with conversations that refer to each other and a message spanning
+two of them; there confidence did not separate right from wrong joins (a wrong one
+at .92, a right one at .65), so lowering the threshold trades one for the other.
+
 ## Synthetic wire smoke test, 2026-11-05
 
 Both live adapters completed three calls on the four-message development fixture.

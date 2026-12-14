@@ -49,6 +49,30 @@ pub struct Config {
     /// report total cost as unknown instead of halting. Only --max-calls bounds the run.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub unpriced: bool,
+    /// A second pass that asks whether each inferred topic continues an earlier one in
+    /// its channel, joining conversations the per-message pass split. Off when unset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub merge: Option<MergeConfig>,
+}
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct MergeConfig {
+    /// Minimum confidence to join two topics. A wrong merge mixes conversations, so
+    /// this sits above the per-message threshold.
+    pub threshold: f64,
+    /// Earlier topics offered per decision: those still active nearest in time.
+    pub candidates: usize,
+    /// Messages shown per topic: its opening two and its latest ones.
+    pub messages: usize,
+}
+impl Default for MergeConfig {
+    fn default() -> Self {
+        Self {
+            threshold: 0.85,
+            candidates: 4,
+            messages: 8,
+        }
+    }
 }
 impl Default for Config {
     fn default() -> Self {
@@ -68,6 +92,7 @@ impl Default for Config {
             max_tokens: None,
             extra_body: None,
             unpriced: false,
+            merge: None,
         }
     }
 }
@@ -119,6 +144,20 @@ impl Config {
                 .is_none_or(|r| r.is_finite() && r > 0.0 && r <= 100.0),
             "requests_per_second must be above 0 and at most 100"
         );
+        if let Some(merge) = &self.merge {
+            ensure!(
+                self.protocol == Protocol::Chat,
+                "the merge pass requires the chat protocol"
+            );
+            ensure!(
+                merge.threshold.is_finite() && (0.0..=1.0).contains(&merge.threshold),
+                "merge threshold must be between 0 and 1"
+            );
+            ensure!(
+                (1..=8).contains(&merge.candidates) && (2..=20).contains(&merge.messages),
+                "merge candidates must be 1 to 8 and messages 2 to 20"
+            );
+        }
         if let Some(extra) = &self.extra_body {
             ensure!(
                 !extra.keys().any(|k| matches!(

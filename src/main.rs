@@ -240,14 +240,48 @@ fn run() -> Result<()> {
             if let Some(rate) = config.requests_per_second {
                 ledger.pace(rate)?;
             }
-            let (plan, mut run) =
+            let (mut plan, mut run) =
                 discord_migration::disk_grouping::group(a, &planning, &config, &mut ledger)?;
             run.cost = ledger.reported_cost();
+            let mut merged = None;
+            if let Some(merge) = &config.merge {
+                // Its own records directory, keyed by each topic's first message, and at
+                // most one decision per topic.
+                let topics = usize::try_from(plan.topic_count()?)?.max(1);
+                let mut merges = discord_migration::decision::Ledger::for_provider(
+                    &records.join("merge"),
+                    config.protocol,
+                    live,
+                    topics,
+                    max_cost,
+                    if live {
+                        config.resolved_endpoint()?
+                    } else {
+                        None
+                    }
+                    .as_deref(),
+                    config.api_key_env.as_deref(),
+                    config.unpriced,
+                )?;
+                if let Some(rate) = config.requests_per_second {
+                    merges.pace(rate)?;
+                }
+                merged = Some(discord_migration::disk_merge::merge(
+                    &mut plan,
+                    &config,
+                    merge,
+                    &mut merges,
+                )?);
+                run.cost = match (run.cost, merges.reported_cost()) {
+                    (Some(a), Some(b)) => Some(a + b),
+                    _ => None,
+                };
+            }
             run.write_new(&plan, &report)?;
             plan.write_new(&output)?;
             println!(
                 "{}",
-                serde_json::json!({"topics":plan.topic_count()?,"unresolved":plan.store().count("plan_issue")?,"calls_including_replay":ledger.calls,"recorded_cost":run.cost})
+                serde_json::json!({"topics":plan.topic_count()?,"unresolved":plan.store().count("plan_issue")?,"calls_including_replay":ledger.calls,"merge":merged,"recorded_cost":run.cost})
             );
         }
         Command::Evaluate {

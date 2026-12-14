@@ -12,3 +12,7 @@ requests_per_second = 2
 
 [extra_body]
 temperature = 0
+
+# Second pass: rejoin topics the per-message pass split (docs/grouping.md#merge-pass).
+[merge]
+threshold = 0.85
