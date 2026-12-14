@@ -54,9 +54,11 @@ discord-migration group --archive export/archive.json \
 ```
 
 The model reads each message with its recent channel context, decides which
-conversation it belongs to, and titles new conversations. Every request and
-answer is saved under `records/`, so the same command without `--live` replays
-the run offline. Calls stop at one per message (`--max-calls`) and at
+conversation it belongs to, and titles new conversations. A second pass then asks
+whether each topic continues an earlier one, rejoining conversations the first pass
+split. Every request and answer is saved under `records/`, so the same command
+without `--live` replays the run offline. Calls stop at one per message
+(`--max-calls`) and at
 `--max-cost` dollars where the provider reports cost.
 
 To describe the server to the model, copy the config and add a line such as

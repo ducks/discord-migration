@@ -5,6 +5,7 @@ pub mod disk_archive;
 pub mod disk_bundle;
 pub mod disk_delta;
 pub mod disk_grouping;
+pub mod disk_merge;
 pub mod disk_plan;
 pub mod disk_review;
 pub mod evaluation;

@@ -613,3 +613,97 @@ fn decisions_title_new_conversations_and_refine_them_as_they_continue() {
         .iter()
         .all(|t| t.title_origin == "deterministic"));
 }
+
+fn merged(
+    first: &[&str],
+    merges: &[&str],
+) -> (Value, Vec<Value>, discord_migration::disk_merge::Summary) {
+    use discord_migration::{disk_archive::DiskArchive, disk_grouping, disk_merge};
+    let config = Config {
+        protocol: Protocol::Chat,
+        merge: Some(Default::default()),
+        ..Default::default()
+    };
+    let temp = tempfile::tempdir().unwrap();
+    let path = temp.path().join("archive.json");
+    std::fs::write(&path, serde_json::to_vec(&archive()).unwrap()).unwrap();
+    let (mut plan, run) = disk_grouping::group(
+        DiskArchive::open(&path).unwrap(),
+        &planner::Config::default(),
+        &config,
+        &mut script(first),
+    )
+    .unwrap();
+    let mut decider = script(merges);
+    let summary = disk_merge::merge(
+        &mut plan,
+        &config,
+        config.merge.as_ref().unwrap(),
+        &mut decider,
+    )
+    .unwrap();
+    let mut bytes = Vec::new();
+    run.write(&plan, &mut bytes).unwrap();
+    let mut jsonl = Vec::new();
+    plan.write_jsonl(&mut jsonl).unwrap();
+    let topics: Vec<Value> = String::from_utf8(jsonl)
+        .unwrap()
+        .lines()
+        .map(|line| serde_json::from_str::<Value>(line).unwrap())
+        .filter(|line| line["type"] == "topic")
+        .map(|line| line["value"].clone())
+        .collect();
+    let mut report: Value = serde_json::from_slice(&bytes).unwrap();
+    report["topics"] = json!(topics);
+    (report, decider.requests, summary)
+}
+
+#[test]
+fn merge_pass_rejoins_a_split_conversation_and_places_its_uncertain_message() {
+    // 100 and 102 are one conversation, 101 and 103 another. The first pass leaves 102
+    // uncertain in a topic of its own.
+    let (report, requests, summary) = merged(
+        &["new", "uncertain", "c1"],
+        &["separate", "c1=Release checklist and tagging schedule"],
+    );
+    let a = &report["assignments"];
+    assert_eq!(a["100"], a["102"]);
+    assert_eq!(a["101"], a["103"]);
+    assert_ne!(a["100"], a["101"]);
+    assert_eq!(
+        (summary.decisions, summary.merged, summary.confirmed),
+        (2, 1, 1)
+    );
+    // The first topic has nothing earlier to join, so it is never asked about. 101's topic
+    // is offered the first; 102's is offered both, latest activity first.
+    let state = |r: &Value| -> Value {
+        serde_json::from_str(r["messages"][1]["content"].as_str().unwrap()).unwrap()
+    };
+    assert_eq!(
+        state(&requests[0])["candidates"].as_array().unwrap().len(),
+        1
+    );
+    let second = state(&requests[1]);
+    assert_eq!(second["version"], "merge-v1");
+    assert_eq!(second["choices"], json!(["separate", "c0", "c1"]));
+    assert_eq!(second["current"]["messages"][0]["id"], "102");
+    assert_eq!(second["candidates"][1]["messages"][0]["id"], "100");
+    let topics = report["topics"].as_array().unwrap();
+    assert_eq!(topics.len(), 2);
+    let joined = topics.iter().find(|t| t["id"] == a["100"]).unwrap();
+    assert_eq!(joined["title"], "Release checklist and tagging schedule");
+    assert_eq!(joined["title_origin"], "model");
+}
+
+#[test]
+fn merge_pass_keeps_topics_separate_on_separate_or_failed_decisions() {
+    let (report, _, summary) = merged(&["new", "new", "c1"], &["separate", "failure"]);
+    let a = &report["assignments"];
+    assert_ne!(a["100"], a["102"]);
+    assert_eq!(a["101"], a["103"]);
+    assert_eq!(
+        (summary.decisions, summary.merged, summary.failed),
+        (2, 0, 1)
+    );
+    assert_eq!(report["topics"].as_array().unwrap().len(), 3);
+}
